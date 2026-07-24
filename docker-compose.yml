@@ -1,0 +1,22 @@
+# Postgres for checkpoints, run logs, cost ledger, approval queue, and the
+# stand-in CRM. If you don't have Docker, use scripts/pg_local.sh instead,
+# which runs a project-local Postgres via Homebrew on the same port.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: durable
+      POSTGRES_PASSWORD: durable
+      POSTGRES_DB: durable_agents
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U durable -d durable_agents"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
