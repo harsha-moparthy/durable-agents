@@ -76,7 +76,7 @@ Key design decisions:
 |-----------|--------|-------|
 | Agent framework | LangGraph (Python) | State graph, checkpointing, interrupts |
 | Checkpointer | `langgraph-checkpoint-postgres` | Durable state, survives process death |
-| Database | Postgres 16 (Docker) | Checkpoints, logs, cost ledger, approval queue, stand-in CRM |
+| Database | Postgres 16 (Docker or Homebrew) | Checkpoints, logs, cost ledger, approval queue, stand-in CRM |
 | LLM (default) | Gemini Flash via `langchain-google-genai` | Free-tier API key; solid tool calling |
 | LLM (local dev/tests) | Deterministic fake provider | Rule-driven tool-calling model; the whole durability layer runs offline |
 | Approval UX | Typer CLI | List pending interrupts, approve/deny, resume |
@@ -142,6 +142,157 @@ demos/crash_resume.sh && demos/approval_gate.sh
 .venv/bin/python -m evals.run_suite --provider fake --runs 5
 GEMINI_MODEL=gemini-3.5-flash-lite .venv/bin/python -m evals.run_suite --provider gemini --runs 1 --sleep 8
 ```
+
+## See it working (guided demo)
+
+Everything below runs with `MODEL_PROVIDER=fake` — no API key, no cost, fully
+deterministic. Setup is just steps 1–3 of the Quickstart (Postgres + `.env` +
+`uv sync`).
+
+### 0. Thirty-second smoke test
+
+```bash
+export MODEL_PROVIDER=fake
+.venv/bin/durable-agents run "research the corpus for 'battery recycling'; \
+  write a file named 'findings.md' listing the titles of the documents found"
+```
+
+Expected output (the supervisor routed two subtasks, both workers succeeded):
+
+```
+SUCCESS thread=run-3f2a91c04d7e
+  summary: WORKER RESULT (research): DONE: {"matches": [{"id": "doc-01",
+  "title": "Closing the Loop: Direct Cathode Recycling for Lithium-Ion
+  Batteries", ...}]} | WORKER RESULT (files): DONE: wrote 519 bytes to findings.md
+  llm_calls=7 tokens=350in/140out cost=$0.000000
+```
+
+The artifact is real: `cat workspace/<thread-id>/findings.md` shows the
+research context the files worker wrote, including the document titles.
+
+### 1. Crash-resume demo (the headline feature)
+
+```bash
+demos/crash_resume.sh
+```
+
+The script starts a 4-subtask run with tools slowed to 1.5s, SIGKILLs the
+process 5 seconds in, inspects the checkpoint, resumes in a brand-new
+process, and verifies exactly-once side effects. Expected output:
+
+```
+=== 1. start run crash-demo-<ts> (tools slowed to 1.5s) ===
+=== 2. kill -9 the process at t=5s ===
+process 7690 killed
+=== 3. state at crash time ===
+checkpointed worker results so far: 2
+  - [research] ok=True: DONE: {"matches": [{"id": "doc-05", "title": "Fleet Learning ...
+  - [files] ok=True: DONE: wrote 409 bytes to robots.md
+account created yet: False; note created yet: False
+=== 4. resume in a NEW process ===
+SUCCESS thread=crash-demo-<ts>
+  ... | WORKER RESULT (records): DONE: account ready: id=98 name=FleetPick-<ts> ...
+=== 5. verify completion and exactly-once side effects ===
+  PASS  run status == success
+  PASS  exactly one account row
+  PASS  exactly one note row
+  PASS  file written
+  info: idempotent replays intercepted: 0
+=== CRASH-RESUME DEMO PASSED ===
+```
+
+The part to notice: at kill time, 2 of 4 subtasks were checkpointed and the
+CRM mutations had **not** happened yet. The resumed process picked up at
+subtask 3 — it did not redo the research or rewrite the file — and the final
+verification counts database rows to prove nothing executed twice.
+
+Want to do it by hand instead of via the script?
+
+```bash
+SLOW_TOOL_SECONDS=2 .venv/bin/durable-agents run --thread-id my-crash-test \
+  "research the corpus for 'solar microgrids'; write a file named 'solar.md' \
+   listing the titles of the documents found; create a crm account named \
+   'SunGrid' with status 'lead'"
+# in another terminal, mid-run:  pkill -9 -f my-crash-test   (or kill -9 <pid>)
+.venv/bin/durable-agents resume my-crash-test      # picks up at the exact step
+.venv/bin/durable-agents show my-crash-test        # full event log of both processes
+```
+
+### 2. Approval-gate demo (human in the loop, durably)
+
+```bash
+demos/approval_gate.sh
+```
+
+Expected output (trimmed):
+
+```
+=== Run A: start a run that needs approval ===
+PAUSED thread=gate-approve-<ts>
+  waiting for approval: {"kind": "approval", "tool": "send_email",
+  "args": {"recipient": "ops-<ts>@example.com", "subject": "Quarterly summary", ...}}
+  decide with: durable-agents approvals approve gate-approve-<ts>
+=== Run A: pending approvals (from a separate process) ===
+┃ thread_id      ┃ tool       ┃ args                  ┃ requested_at        ┃
+│ gate-approve-… │ send_email │ {"subject": "Quarter… │ 2026-07-24 13:57:55 │
+=== Run A: approve and resume ===
+SUCCESS thread=gate-approve-<ts>
+  summary: WORKER RESULT (records): DONE: email sent to ops-<ts>@example.com ...
+=== Run B: same action, this time DENY ===
+SUCCESS thread=gate-deny-<ts>
+  summary: ... DENIED: a human rejected send_email; the action was NOT performed.
+=== Verify outcomes ===
+  PASS  approved email sent exactly once
+  PASS  denied email never sent
+  PASS  run A decision recorded as approved
+  PASS  run B decision recorded as denied
+  PASS  both runs completed
+=== APPROVAL-GATE DEMO PASSED ===
+```
+
+The run is parked in Postgres between the `PAUSED` line and the approval —
+you can wait seconds or days, restart your machine in between, and
+`approvals approve <thread-id>` will still resume it. The deny path shows
+the run completing *without* the side effect, with the refusal on record.
+
+### 3. Failure injection and escalation
+
+```bash
+FAILURE_INJECTION_RATE=1.0 MAX_TOOL_RETRIES=1 MAX_REPLANS=1 \
+  .venv/bin/durable-agents run "research the corpus for 'solar microgrids'"
+```
+
+Every tool call fails (deterministically), retries exhaust, the worker
+escalates, the supervisor re-plans once, then the run terminates as
+`ABORTED` with the reason — nothing hangs, nothing crashes. Run
+`durable-agents show <thread-id>` to see the `tool_error → retry →
+escalation → status` event sequence.
+
+### 4. Inspect any run after the fact
+
+```bash
+.venv/bin/durable-agents show <thread-id>
+```
+
+Prints the run row (status, provider, model, timestamps), the token/cost
+rollup, and the full ordered event log: every LLM call with its tool calls,
+every tool execution and result, every retry, interrupt, approval decision,
+and resume — enough to reconstruct the session end to end. The same data is
+queryable in Postgres (`runs`, `run_events`, `token_usage`, `approvals`).
+
+### 5. The evaluation suite and reports
+
+```bash
+.venv/bin/python -m evals.run_suite --provider fake --runs 5          # ~10s, free
+GEMINI_MODEL=gemini-3.5-flash-lite \
+  .venv/bin/python -m evals.run_suite --provider gemini --runs 1 --sleep 8   # live
+```
+
+Each run prints a per-task pass/fail line and writes
+`evals/results/<provider>-<timestamp>/report.md` — a per-task table of
+success rate, statuses, approvals exercised, mean LLM calls, tokens, cost,
+and wall time, plus an itemized list of every failure. The committed reports
+from the runs summarized below are in `evals/results/`.
 
 ## Measured results
 
