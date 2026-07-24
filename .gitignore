@@ -15,8 +15,8 @@ build/
 
 # Data / logs
 *.log
-data/
 postgres-data/
+evals/results/*/report.json.tmp
 
 # OS / editor
 .DS_Store

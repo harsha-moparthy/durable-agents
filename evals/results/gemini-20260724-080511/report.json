@@ -1,0 +1,22 @@
+[
+  {
+    "task": "e-nomatch",
+    "run": 1,
+    "thread_id": "eval-e-nomatch-r1-325edf",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "file_exists nomatch.md"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 9.19,
+    "llm_calls": 8,
+    "input_tokens": 2463,
+    "output_tokens": 255,
+    "cost_usd": 0.0
+  }
+]

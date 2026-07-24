@@ -1,0 +1,50 @@
+[
+  {
+    "id": "doc-01",
+    "title": "Closing the Loop: Direct Cathode Recycling for Lithium-Ion Batteries",
+    "topic": "battery recycling",
+    "text": "Direct cathode recycling recovers intact cathode material from spent lithium-ion cells, avoiding the energy cost of smelting. Pilot lines report 90% capacity retention in remanufactured cells. Key challenges are binder removal, cathode chemistry sorting, and contamination tolerance in mixed feedstocks."
+  },
+  {
+    "id": "doc-02",
+    "title": "Hydrometallurgy at Scale: Recovering Nickel and Cobalt from Black Mass",
+    "topic": "battery recycling",
+    "text": "Hydrometallurgical processing dissolves shredded battery black mass in acid to selectively precipitate nickel, cobalt, and lithium salts. Recovery rates above 95% for cobalt are routine. Wastewater treatment and reagent cost dominate the economics of recycling plants."
+  },
+  {
+    "id": "doc-03",
+    "title": "Islanded Solar Microgrids for Rural Clinics",
+    "topic": "solar microgrids",
+    "text": "Islanded microgrids combine photovoltaic arrays, LiFePO4 storage, and smart inverters to power rural health clinics without grid connection. Sizing for vaccine refrigeration loads is the critical design constraint. Remote telemetry cuts maintenance visits by half."
+  },
+  {
+    "id": "doc-04",
+    "title": "Surface Codes in Practice: Error Correction Overhead in 2026 Hardware",
+    "topic": "quantum error correction",
+    "text": "Surface-code logical qubits currently require roughly one thousand physical qubits per logical qubit at useful error rates. Recent decoder improvements reduced latency below the syndrome extraction cycle, making real-time correction feasible on superconducting platforms."
+  },
+  {
+    "id": "doc-05",
+    "title": "Fleet Learning for Warehouse Picking Robots",
+    "topic": "warehouse robotics",
+    "text": "Shared fleet learning lets thousands of picking robots pool grasp outcomes overnight, improving success on novel items by 12% quarter over quarter. Sim-to-real transfer closes most of the gap for rigid items; deformable packaging remains the hardest category."
+  },
+  {
+    "id": "doc-06",
+    "title": "Cold-Chain Telemetry: Cutting Vaccine Spoilage with Cheap Sensors",
+    "topic": "cold-chain logistics",
+    "text": "Disposable Bluetooth temperature loggers cost under two dollars and cut cold-chain spoilage by a third in field trials. The hard problems are last-mile data backhaul in low-connectivity regions and alert fatigue from poorly tuned thresholds."
+  },
+  {
+    "id": "doc-07",
+    "title": "Serving Small Language Models at the Edge: Quantization Trade-offs",
+    "topic": "edge llm inference",
+    "text": "Four-bit quantization lets 3B-parameter models run on commodity edge boxes with acceptable quality loss for classification and extraction tasks. Latency is dominated by memory bandwidth, not compute. Careful eviction policy matters more than raw model choice."
+  },
+  {
+    "id": "doc-08",
+    "title": "Direct Air Capture Economics: The 2026 Cost Curve",
+    "topic": "carbon capture",
+    "text": "Direct air capture costs fell to roughly $350 per tonne with sorbent improvements, still far above compliance carbon prices. Heat integration with industrial waste streams is the most promising near-term lever. Long-term storage verification remains a policy bottleneck."
+  }
+]

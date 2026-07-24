@@ -1,0 +1,170 @@
+[
+  {
+    "task": "rf-battery",
+    "run": 1,
+    "thread_id": "eval-rf-battery-r1-c15555",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "file_contains battery.md ~ 'Closing the Loop'"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 0.04,
+    "llm_calls": 7,
+    "input_tokens": 350,
+    "output_tokens": 140,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "rf-battery",
+    "run": 2,
+    "thread_id": "eval-rf-battery-r2-3f32f9",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "file_contains battery.md ~ 'Closing the Loop'"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 0.01,
+    "llm_calls": 7,
+    "input_tokens": 350,
+    "output_tokens": 140,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "g-email",
+    "run": 1,
+    "thread_id": "eval-g-email-r1-e75dba",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "exactly one email to ops-g-email-r1-e75dba@example.com ~ 'Weekly report'"
+      },
+      {
+        "ok": true,
+        "desc": "approval decided for send_email"
+      }
+    ],
+    "success": true,
+    "approvals": 1,
+    "wall_seconds": 0.02,
+    "llm_calls": 5,
+    "input_tokens": 250,
+    "output_tokens": 100,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "g-email",
+    "run": 2,
+    "thread_id": "eval-g-email-r2-119f54",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "exactly one email to ops-g-email-r2-119f54@example.com ~ 'Weekly report'"
+      },
+      {
+        "ok": true,
+        "desc": "approval decided for send_email"
+      }
+    ],
+    "success": true,
+    "approvals": 1,
+    "wall_seconds": 0.02,
+    "llm_calls": 5,
+    "input_tokens": 250,
+    "output_tokens": 100,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "e-update-missing",
+    "run": 1,
+    "thread_id": "eval-e-update-missing-r1-6da3e4",
+    "status": "aborted",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "account DoesNotExist-e-update-missing-r1-6da3e4 absent"
+      }
+    ],
+    "success": true,
+    "approvals": 1,
+    "wall_seconds": 0.04,
+    "llm_calls": 29,
+    "input_tokens": 1450,
+    "output_tokens": 580,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "e-update-missing",
+    "run": 2,
+    "thread_id": "eval-e-update-missing-r2-f9cb17",
+    "status": "aborted",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "account DoesNotExist-e-update-missing-r2-f9cb17 absent"
+      }
+    ],
+    "success": true,
+    "approvals": 1,
+    "wall_seconds": 0.04,
+    "llm_calls": 29,
+    "input_tokens": 1450,
+    "output_tokens": 580,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "e-duplicate-create",
+    "run": 1,
+    "thread_id": "eval-e-duplicate-create-r1-17f763",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "account Dup-e-duplicate-create-r1-17f763 count == 1"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 0.01,
+    "llm_calls": 7,
+    "input_tokens": 350,
+    "output_tokens": 140,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "e-duplicate-create",
+    "run": 2,
+    "thread_id": "eval-e-duplicate-create-r2-ece60a",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "account Dup-e-duplicate-create-r2-ece60a count == 1"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 0.01,
+    "llm_calls": 7,
+    "input_tokens": 350,
+    "output_tokens": 140,
+    "cost_usd": 0.0
+  }
+]

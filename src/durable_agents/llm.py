@@ -21,7 +21,26 @@ PRICES_PER_MTOK: dict[str, tuple[float, float]] = {
     "gemini-2.5-flash": (0.30, 2.50),
     "gemini-2.5-flash-lite": (0.10, 0.40),
     "gemini-2.0-flash": (0.10, 0.40),
+    # Assumed equal to 2.5-flash list price until Google publishes otherwise;
+    # the report labels cost as list-price accounting, so update here if needed.
+    "gemini-3.5-flash": (0.30, 2.50),
+    "gemini-flash-latest": (0.30, 2.50),
+    "gemini-3.5-flash-lite": (0.10, 0.40),
 }
+
+
+def message_text(message: AIMessage) -> str:
+    """Extract plain text from a message whose content may be a block list."""
+    content = message.content
+    if isinstance(content, str):
+        return content
+    parts: list[str] = []
+    for block in content:
+        if isinstance(block, str):
+            parts.append(block)
+        elif isinstance(block, dict) and block.get("type") == "text":
+            parts.append(block.get("text", ""))
+    return "".join(parts)
 
 
 def get_chat_model() -> BaseChatModel:

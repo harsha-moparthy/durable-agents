@@ -18,7 +18,7 @@ class Settings:
         default_factory=lambda: os.environ.get("MODEL_PROVIDER", "gemini")
     )
     gemini_model: str = field(
-        default_factory=lambda: os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+        default_factory=lambda: os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
     )
     google_api_key: str = field(
         default_factory=lambda: os.environ.get("GOOGLE_API_KEY", "")

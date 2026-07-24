@@ -26,7 +26,7 @@ from pydantic import BaseModel, Field
 from . import db
 from .config import settings
 from .failures import InjectedFailure, should_inject_failure
-from .llm import get_chat_model, record_usage
+from .llm import get_chat_model, message_text, record_usage
 from .logging_store import log_event
 from .tools import (
     GATED_TOOLS,
@@ -230,7 +230,7 @@ def supervisor_node(state: RunState, config: RunnableConfig) -> Command:
     log_event(
         thread_id, "llm_call", "supervisor",
         tool_calls=[{"name": t["name"], "args": t["args"]} for t in ai.tool_calls],
-        content=str(ai.content)[:500],
+        content=message_text(ai)[:500],
     )
 
     tool_call = ai.tool_calls[0] if ai.tool_calls else None
@@ -239,7 +239,7 @@ def supervisor_node(state: RunState, config: RunnableConfig) -> Command:
     if name == "finish" or tool_call is None:
         args = tool_call["args"] if tool_call else {}
         status = args.get("status", "success")
-        summary = args.get("summary", str(ai.content))
+        summary = args.get("summary", message_text(ai))
         log_event(thread_id, "status", "supervisor", status=status)
         return Command(goto=END, update={"status": status, "summary": summary})
 
@@ -279,11 +279,11 @@ def worker_node(state: RunState, config: RunnableConfig) -> Command:
             log_event(
                 thread_id, "llm_call", worker,
                 tool_calls=[{"name": t["name"], "args": t["args"]} for t in ai.tool_calls],
-                content=str(ai.content)[:500],
+                content=message_text(ai)[:500],
             )
             messages.append(ai)
             if not ai.tool_calls:
-                output = str(ai.content)
+                output = message_text(ai)
                 break
             allowed = {t.name for t in WORKER_TOOLS[worker]}
             for tc in ai.tool_calls:
