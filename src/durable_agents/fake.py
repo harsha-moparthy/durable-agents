@@ -55,12 +55,14 @@ _PATTERNS: list[tuple[str, str, list[str]]] = [
     ),
 ]
 
+# Order matters: specific action verbs before topical words like "corpus",
+# which can appear inside note/email bodies.
 _WORKER_KEYWORDS: list[tuple[str, str]] = [
-    ("corpus", "research"),
+    ("add a note", "records"),
+    ("send an email", "records"),
+    ("crm account", "records"),
     ("write a file", "files"),
-    ("account", "records"),
-    ("note", "records"),
-    ("email", "records"),
+    ("corpus", "research"),
 ]
 
 

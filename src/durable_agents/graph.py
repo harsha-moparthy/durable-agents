@@ -285,9 +285,15 @@ def worker_node(state: RunState, config: RunnableConfig) -> Command:
             if not ai.tool_calls:
                 output = str(ai.content)
                 break
+            allowed = {t.name for t in WORKER_TOOLS[worker]}
             for tc in ai.tool_calls:
                 log_event(thread_id, "tool_call", worker, tool=tc["name"], args=tc["args"])
-                result = execute_tool_call(thread_id, worker, tc)
+                if tc["name"] not in allowed:
+                    # Structural containment: a worker can only run its own tools.
+                    result = f"ERROR: tool {tc['name']!r} is not available to the {worker} worker"
+                    log_event(thread_id, "tool_error", worker, tool=tc["name"], error=result)
+                else:
+                    result = execute_tool_call(thread_id, worker, tc)
                 messages.append(ToolMessage(content=result, tool_call_id=tc["id"]))
         else:
             ok, output = False, f"worker exceeded {MAX_TOOL_ITERS} tool iterations"
