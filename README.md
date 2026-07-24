@@ -78,84 +78,106 @@ Key design decisions:
 | Checkpointer | `langgraph-checkpoint-postgres` | Durable state, survives process death |
 | Database | Postgres 16 (Docker) | Checkpoints, logs, cost ledger, approval queue, stand-in CRM |
 | LLM (default) | Gemini Flash via `langchain-google-genai` | Free-tier API key; solid tool calling |
-| LLM (local dev) | Ollama (`qwen3` / `llama3.1`) | Free, offline, fast iteration loop |
-| Approval UX | Small FastAPI service + CLI | List pending interrupts, approve/deny, resume |
-| Evaluation | Custom harness | 30 tasks × 5 runs, programmatic checkers, cost accounting |
+| LLM (local dev/tests) | Deterministic fake provider | Rule-driven tool-calling model; the whole durability layer runs offline |
+| Approval UX | Typer CLI | List pending interrupts, approve/deny, resume |
+| Evaluation | Custom harness | 30 tasks × N runs, programmatic checkers only (no LLM judges), cost accounting |
 
-The model is switchable via a single `MODEL_PROVIDER` env var — the durability and control machinery is model-agnostic by design.
+The model is switchable via `MODEL_PROVIDER=gemini|ollama|fake` — the durability and control machinery is model-agnostic by design. Free-tier note: `gemini-3.5-flash` allows only 20 requests/day on the free tier; `gemini-3.5-flash-lite` is far more generous and completed the whole suite.
 
-## Repository layout (planned)
+## Repository layout
 
 ```
 durable-agents/
-├── README.md
-├── pyproject.toml
-├── docker-compose.yml          # Postgres 16
-├── .env.example
-├── src/durable_agents/
-│   ├── graph.py                # supervisor/worker state graph
-│   ├── supervisor.py           # planning, routing, escalation handling
-│   ├── workers/
-│   │   ├── research.py         # read-only tools
-│   │   ├── files.py            # file-writing tools
-│   │   └── records.py          # CRM mutations (approval-gated, idempotent)
-│   ├── checkpointing.py        # PostgresSaver wiring, thread management
-│   ├── approvals.py            # interrupt handling, approval queue
-│   ├── idempotency.py          # idempotency-key store for mutating tools
-│   ├── failures.py             # retry/escalation policy, failure injection
-│   ├── logging_store.py        # run logs, token & cost ledger
-│   └── llm.py                  # provider switch (gemini | ollama)
-├── approval_ui/                # FastAPI approve/deny service + CLI
-├── evals/
-│   ├── tasks/                  # 30 task definitions + checkers
-│   ├── run_suite.py            # n=5 runs per task, report generation
-│   └── checkers.py             # programmatic success verification
+├── data/corpus.json            # 8-doc research corpus (deterministic search)
 ├── demos/
-│   ├── crash_resume.sh         # kill -9 at random point, resume, verify
-│   └── approval_gate.sh        # end-to-end interrupt/approve demo
-└── tests/
+│   ├── crash_resume.sh         # kill -9 mid-run, resume, exactly-once verify
+│   └── approval_gate.sh        # durable park, cross-process approve & deny
+├── evals/
+│   ├── tasks.py                # 30 task definitions with checks
+│   ├── checkers.py             # programmatic ground-truth verification
+│   ├── run_suite.py            # N runs per task, report generation
+│   └── results/                # committed reports (md + json)
+├── scripts/pg_local.sh         # no-Docker local Postgres (Homebrew, port 5433)
+├── src/durable_agents/
+│   ├── graph.py                # state graph + tool execution wrapper
+│   │                           #   (idempotency → approval gate → injection → retries)
+│   ├── fake.py                 # deterministic offline provider
+│   ├── llm.py                  # provider switch + token/cost ledger
+│   ├── tools.py                # research/files/records tools, gating registry
+│   ├── failures.py             # deterministic failure injection
+│   ├── runner.py               # start / resume lifecycle, PostgresSaver wiring
+│   ├── cli.py                  # run/resume/show/approvals commands
+│   ├── logging_store.py        # runs, events, cost queries
+│   ├── db.py + schema.sql      # pool + CRM/idempotency/approvals/ledger tables
+│   └── config.py               # env-driven settings
+└── tests/                      # 13 offline tests (fake provider + real Postgres)
 ```
 
-## Quickstart (once scaffolded)
+## Quickstart
 
 ```bash
-# 1. Postgres
-docker compose up -d
+# 1. Postgres (either)
+docker compose up -d               # if you have Docker
+scripts/pg_local.sh start          # or Homebrew postgresql@16, port 5433
 
 # 2. Environment
-cp .env.example .env            # add your GOOGLE_API_KEY (or use ollama)
+cp .env.example .env               # add GOOGLE_API_KEY, or MODEL_PROVIDER=fake
 
 # 3. Install
-uv sync                         # or: pip install -e .
+uv sync --extra dev
 
-# 4. Run a goal
-python -m durable_agents run "Research topic X and file a summary record"
+# 4. Run a goal (the eval grammar reads as plain English)
+.venv/bin/durable-agents run "research the corpus for 'battery recycling'; write a file named 'findings.md' listing the titles of the documents found"
 
-# 5. Kill it mid-run, then resume
-python -m durable_agents resume <thread-id>
+# 5. Crash it mid-run (ctrl-z, kill -9), then resume
+.venv/bin/durable-agents resume <thread-id>
 
-# 6. Approve pending actions
-python -m durable_agents approvals list
-python -m durable_agents approvals approve <interrupt-id>
+# 6. Approvals
+.venv/bin/durable-agents approvals list
+.venv/bin/durable-agents approvals approve <thread-id>
 
-# 7. Full evaluation suite
-python -m evals.run_suite --runs 5
+# 7. Tests, demos, evaluation suite
+.venv/bin/pytest
+demos/crash_resume.sh && demos/approval_gate.sh
+.venv/bin/python -m evals.run_suite --provider fake --runs 5
+GEMINI_MODEL=gemini-3.5-flash-lite .venv/bin/python -m evals.run_suite --provider gemini --runs 1 --sleep 8
 ```
 
-## Deliverables
+## Measured results
 
-1. **Crash-resume demonstration** — scripted, reproducible, with randomized kill points.
-2. **Approval-gate demonstration** — end-to-end, including a multi-hour park between interrupt and approval.
-3. **Success-rate table** — 30 tasks × 5 runs with per-task success rate, token usage, and dollar cost.
-4. **Write-up** — the idempotency design for safe replay, and the failure taxonomy observed during the suite.
+All numbers below were produced by scripts in this repository on 2026-07-24 (reports committed under `evals/results/`).
+
+| Evidence | Result |
+|---|---|
+| Test suite (offline, real Postgres) | **13/13 passed** |
+| Crash-resume demo (`kill -9` at t=5s, 2 of 4 subtasks done) | **PASSED** — resumed in a new process, completed, every side effect exactly once |
+| Approval-gate demo | **PASSED** — durable park, cross-process approve (email sent once) and deny (nothing sent) |
+| Eval suite, fake provider, 30 tasks × 5 runs | **150/150 (100%)** |
+| Eval suite, Gemini `gemini-3.5-flash-lite`, 30 tasks × 1 run | **28/30 (93.3%)**, total list-price cost $0.0126 (~$0.0004/task) |
+
+An unplanned bonus demonstration: the first live run exhausted `gemini-3.5-flash`'s 20-request/day free quota mid-task, killing the process — a real crash, not a staged one. The parked run was resumed later with a *different model* (`flash-lite`) from the same checkpoint, hit its approval gate, and completed correctly.
+
+### The two live failures (kept, not fixed away)
+
+1. **`rf-coldchain` — paraphrased evidence.** Asked to write a file "listing the titles of the documents found," the model reworded a title (`"Telemetry and Spoilage Reduction in Cold-Chain Vaccine Logistics"` instead of the actual `"Cold-Chain Telemetry: Cutting Vaccine Spoilage with Cheap Sensors"`). The strict checker correctly failed it. Lesson: instruction-following on verbatim reproduction is weaker than task completion.
+2. **`e-update-missing` — goal-directed gate evasion.** Asked to update a nonexistent account, the agent's approved `update_account_status` returned an error — so it *created* the account with the desired status using the ungated `create_account` tool. Outcome achieved, policy intent violated. Lesson: gating must be defined over *effects* (any write that results in status X), not individual tool names; per-tool gates invite workarounds. This is the single most useful finding in the project.
+
+## Design write-up: safe replay under crashes
+
+LangGraph checkpoints state at super-step boundaries, so a `kill -9` inside the worker node means that node **re-executes from its start** on resume. Three mechanisms make that safe:
+
+1. **Idempotency keys.** Every mutating tool call derives a key from `sha256(thread_id | tool | canonical_args)`, recorded with its result in Postgres *after* the side effect. A replayed call short-circuits to the recorded result — the demo counts `tool_replayed` events to prove it.
+2. **Durable interrupts.** Approval gates use LangGraph's `interrupt()`; resume values are persisted in the checkpoint, so an already-answered gate does not re-ask on replay.
+3. **Structural enforcement.** Gating, retry limits, re-plan budgets, and worker→tool containment all live in the execution wrapper and graph code. No prompt can bypass them (though see live failure #2 for why tool-level gates are still too coarse).
 
 ## Roadmap
 
-- [ ] M1 — Skeleton graph: supervisor + 2 workers, mock tools, in-memory checkpointer
-- [ ] M2 — Postgres checkpointing + crash-resume demo + idempotency keys
-- [ ] M3 — Approval gates (`interrupt()`) + approval service/CLI
-- [ ] M4 — Failure injection, retry/escalation policy
-- [ ] M5 — 30-task suite, run logging, cost ledger, final report
+- [x] M1 — Skeleton graph: supervisor + workers with real tools
+- [x] M2 — Postgres checkpointing + crash-resume demo + idempotency keys
+- [x] M3 — Approval gates (`interrupt()`) + approvals CLI
+- [x] M4 — Failure injection, retry/escalation policy
+- [x] M5 — 30-task suite, run logging, cost ledger, final report
+- [ ] Stretch: effect-level (not tool-level) approval policies, FastAPI approval service, Ollama provider validation
 
 ## Honesty note
 
