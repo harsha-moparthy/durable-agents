@@ -45,6 +45,11 @@ class Settings:
     failure_injection_rate: float = field(
         default_factory=lambda: float(os.environ.get("FAILURE_INJECTION_RATE", "0.0"))
     )
+    # Artificial delay before each tool execution (seconds). Used by the
+    # crash-resume demo to widen the window for kill -9.
+    slow_tool_seconds: float = field(
+        default_factory=lambda: float(os.environ.get("SLOW_TOOL_SECONDS", "0.0"))
+    )
     # Bounded retries per worker tool call before escalating to the supervisor.
     max_tool_retries: int = field(
         default_factory=lambda: int(os.environ.get("MAX_TOOL_RETRIES", "2"))
