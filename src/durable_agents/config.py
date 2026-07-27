@@ -15,7 +15,7 @@ load_dotenv(REPO_ROOT / ".env")
 @dataclass(frozen=True)
 class Settings:
     model_provider: str = field(
-        default_factory=lambda: os.environ.get("MODEL_PROVIDER", "gemini")
+        default_factory=lambda: os.environ.get("MODEL_PROVIDER", "ollama")
     )
     gemini_model: str = field(
         default_factory=lambda: os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
@@ -24,10 +24,13 @@ class Settings:
         default_factory=lambda: os.environ.get("GOOGLE_API_KEY", "")
     )
     ollama_model: str = field(
-        default_factory=lambda: os.environ.get("OLLAMA_MODEL", "qwen3:8b")
+        default_factory=lambda: os.environ.get("OLLAMA_MODEL", "gemma4:31b-it-qat")
     )
     ollama_base_url: str = field(
         default_factory=lambda: os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
+    )
+    ollama_num_ctx: int = field(
+        default_factory=lambda: int(os.environ.get("OLLAMA_NUM_CTX", "32768"))
     )
     postgres_url: str = field(
         default_factory=lambda: os.environ.get(

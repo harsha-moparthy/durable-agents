@@ -57,7 +57,12 @@ def get_chat_model() -> BaseChatModel:
     if s.model_provider == "ollama":
         from langchain_ollama import ChatOllama
 
-        return ChatOllama(model=s.ollama_model, base_url=s.ollama_base_url, temperature=0)
+        return ChatOllama(
+            model=s.ollama_model,
+            base_url=s.ollama_base_url,
+            num_ctx=s.ollama_num_ctx,
+            temperature=0,
+        )
     if s.model_provider == "fake":
         from .fake import FakeAgentModel
 
