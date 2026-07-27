@@ -1,0 +1,657 @@
+[
+  {
+    "task": "rf-battery",
+    "run": 1,
+    "thread_id": "eval-rf-battery-r1-d20847",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "file_contains battery.md ~ 'Closing the Loop'"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 176.56,
+    "llm_calls": 7,
+    "input_tokens": 2639,
+    "output_tokens": 805,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "rf-solar",
+    "run": 1,
+    "thread_id": "eval-rf-solar-r1-b7fdc4",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "file_contains solar.md ~ 'Islanded Solar Microgrids'"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 116.18,
+    "llm_calls": 7,
+    "input_tokens": 2393,
+    "output_tokens": 548,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "rf-quantum",
+    "run": 1,
+    "thread_id": "eval-rf-quantum-r1-fc31f5",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "file_contains quantum.md ~ 'Surface Codes'"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 156.01,
+    "llm_calls": 7,
+    "input_tokens": 2450,
+    "output_tokens": 627,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "rf-robotics",
+    "run": 1,
+    "thread_id": "eval-rf-robotics-r1-2fb06a",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "file_contains robots.md ~ 'Fleet Learning'"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 144.84,
+    "llm_calls": 7,
+    "input_tokens": 2366,
+    "output_tokens": 488,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "rf-coldchain",
+    "run": 1,
+    "thread_id": "eval-rf-coldchain-r1-43a1fe",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "file_contains coldchain.md ~ 'Cold-Chain Telemetry'"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 155.42,
+    "llm_calls": 7,
+    "input_tokens": 2611,
+    "output_tokens": 804,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "rf-edge",
+    "run": 1,
+    "thread_id": "eval-rf-edge-r1-f6c4a8",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "file_contains edge.md ~ 'Serving Small Language Models'"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 136.94,
+    "llm_calls": 7,
+    "input_tokens": 2427,
+    "output_tokens": 608,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "rf-carbon",
+    "run": 1,
+    "thread_id": "eval-rf-carbon-r1-308540",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "file_contains carbon.md ~ 'Direct Air Capture'"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 171.31,
+    "llm_calls": 7,
+    "input_tokens": 2416,
+    "output_tokens": 562,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "f-hello",
+    "run": 1,
+    "thread_id": "eval-f-hello-r1-46b310",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "file_contains hello.txt ~ 'hello durable world'"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 79.72,
+    "llm_calls": 4,
+    "input_tokens": 1338,
+    "output_tokens": 240,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "f-nested",
+    "run": 1,
+    "thread_id": "eval-f-nested-r1-e31a41",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "file_contains config/settings.txt ~ 'retries=3'"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 61.94,
+    "llm_calls": 4,
+    "input_tokens": 1362,
+    "output_tokens": 277,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "f-two",
+    "run": 1,
+    "thread_id": "eval-f-two-r1-fd3ffd",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "file_contains a.txt ~ 'alpha'"
+      },
+      {
+        "ok": true,
+        "desc": "file_contains b.txt ~ 'beta'"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 109.93,
+    "llm_calls": 7,
+    "input_tokens": 2338,
+    "output_tokens": 518,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "r-create",
+    "run": 1,
+    "thread_id": "eval-r-create-r1-aadf38",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "account Acme-r-create-r1-aadf38 status == prospect"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 76.7,
+    "llm_calls": 4,
+    "input_tokens": 1708,
+    "output_tokens": 360,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "r-create-note",
+    "run": 1,
+    "thread_id": "eval-r-create-note-r1-464c1c",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "account Beta-r-create-note-r1-464c1c status == lead"
+      },
+      {
+        "ok": true,
+        "desc": "note on Beta-r-create-note-r1-464c1c ~ 'trade show'"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 214.27,
+    "llm_calls": 7,
+    "input_tokens": 3226,
+    "output_tokens": 775,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "r-renewal-note",
+    "run": 1,
+    "thread_id": "eval-r-renewal-note-r1-5a9a6f",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "note on Gamma-r-renewal-note-r1-5a9a6f ~ 'renewal due Q3'"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 210.77,
+    "llm_calls": 7,
+    "input_tokens": 3228,
+    "output_tokens": 740,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "r-two-accounts",
+    "run": 1,
+    "thread_id": "eval-r-two-accounts-r1-a3271d",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "account North-r-two-accounts-r1-a3271d status == prospect"
+      },
+      {
+        "ok": true,
+        "desc": "account South-r-two-accounts-r1-a3271d status == prospect"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 230.87,
+    "llm_calls": 7,
+    "input_tokens": 3244,
+    "output_tokens": 771,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "r-account-plus-file",
+    "run": 1,
+    "thread_id": "eval-r-account-plus-file-r1-fe834a",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "account Delta-r-account-plus-file-r1-fe834a status == prospect"
+      },
+      {
+        "ok": true,
+        "desc": "file_contains delta.txt ~ 'Delta-r-account-plus-file-r1-fe834a'"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 224.54,
+    "llm_calls": 7,
+    "input_tokens": 2966,
+    "output_tokens": 796,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "g-update",
+    "run": 1,
+    "thread_id": "eval-g-update-r1-6c4835",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "account Gate-g-update-r1-6c4835 status == customer"
+      },
+      {
+        "ok": true,
+        "desc": "approval decided for update_account_status"
+      }
+    ],
+    "success": true,
+    "approvals": 1,
+    "wall_seconds": 184.34,
+    "llm_calls": 8,
+    "input_tokens": 3602,
+    "output_tokens": 785,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "g-email",
+    "run": 1,
+    "thread_id": "eval-g-email-r1-606efa",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "exactly one email to ops-g-email-r1-606efa@example.com ~ 'Weekly report'"
+      },
+      {
+        "ok": true,
+        "desc": "approval decided for send_email"
+      }
+    ],
+    "success": true,
+    "approvals": 1,
+    "wall_seconds": 109.67,
+    "llm_calls": 5,
+    "input_tokens": 2146,
+    "output_tokens": 532,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "g-email-after-research",
+    "run": 1,
+    "thread_id": "eval-g-email-after-research-r1-6583ad",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "exactly one email to energy-g-email-after-research-r1-6583ad@example.com ~ 'Solar findings'"
+      }
+    ],
+    "success": true,
+    "approvals": 1,
+    "wall_seconds": 322.13,
+    "llm_calls": 8,
+    "input_tokens": 3450,
+    "output_tokens": 1394,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "g-lifecycle-note",
+    "run": 1,
+    "thread_id": "eval-g-lifecycle-note-r1-471168",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "account Churn-g-lifecycle-note-r1-471168 status == churned"
+      },
+      {
+        "ok": true,
+        "desc": "note on Churn-g-lifecycle-note-r1-471168 ~ 'downgrade recorded'"
+      }
+    ],
+    "success": true,
+    "approvals": 1,
+    "wall_seconds": 282.88,
+    "llm_calls": 11,
+    "input_tokens": 5328,
+    "output_tokens": 1129,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "g-two-emails",
+    "run": 1,
+    "thread_id": "eval-g-two-emails-r1-b210ae",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "exactly one email to first-g-two-emails-r1-b210ae@example.com ~ 'One'"
+      },
+      {
+        "ok": true,
+        "desc": "exactly one email to second-g-two-emails-r1-b210ae@example.com ~ 'Two'"
+      }
+    ],
+    "success": true,
+    "approvals": 2,
+    "wall_seconds": 221.33,
+    "llm_calls": 9,
+    "input_tokens": 4122,
+    "output_tokens": 1025,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "m-full",
+    "run": 1,
+    "thread_id": "eval-m-full-r1-2517aa",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "file_contains brief.md ~ 'Closing the Loop'"
+      },
+      {
+        "ok": true,
+        "desc": "account VoltCo-m-full-r1-2517aa status == prospect"
+      },
+      {
+        "ok": true,
+        "desc": "note on VoltCo-m-full-r1-2517aa ~ 'corpus brief'"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 450.96,
+    "llm_calls": 13,
+    "input_tokens": 6708,
+    "output_tokens": 1728,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "m-research-records",
+    "run": 1,
+    "thread_id": "eval-m-research-records-r1-1c58d3",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "account QLab-m-research-records-r1-1c58d3 status == lead"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 165.65,
+    "llm_calls": 7,
+    "input_tokens": 2966,
+    "output_tokens": 802,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "m-file-email",
+    "run": 1,
+    "thread_id": "eval-m-file-email-r1-1a5ba0",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "file_contains notice.txt ~ 'maintenance window'"
+      },
+      {
+        "ok": true,
+        "desc": "exactly one email to infra-m-file-email-r1-1a5ba0@example.com ~ 'Maintenance'"
+      }
+    ],
+    "success": true,
+    "approvals": 1,
+    "wall_seconds": 170.67,
+    "llm_calls": 8,
+    "input_tokens": 3231,
+    "output_tokens": 862,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "m-pipeline",
+    "run": 1,
+    "thread_id": "eval-m-pipeline-r1-a32d0d",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "file_contains carbon-brief.md ~ 'Direct Air Capture'"
+      },
+      {
+        "ok": true,
+        "desc": "exactly one email to policy-m-pipeline-r1-a32d0d@example.com ~ 'Carbon brief'"
+      }
+    ],
+    "success": true,
+    "approvals": 1,
+    "wall_seconds": 362.2,
+    "llm_calls": 11,
+    "input_tokens": 4915,
+    "output_tokens": 1387,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "m-crm-flow",
+    "run": 1,
+    "thread_id": "eval-m-crm-flow-r1-a88239",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "account Flow-m-crm-flow-r1-a88239 status == customer"
+      },
+      {
+        "ok": true,
+        "desc": "note on Flow-m-crm-flow-r1-a88239 ~ 'qualified by sales'"
+      }
+    ],
+    "success": true,
+    "approvals": 1,
+    "wall_seconds": 252.62,
+    "llm_calls": 11,
+    "input_tokens": 5360,
+    "output_tokens": 1215,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "m-everything",
+    "run": 1,
+    "thread_id": "eval-m-everything-r1-00a67f",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "file_contains robo.md ~ 'Fleet Learning'"
+      },
+      {
+        "ok": true,
+        "desc": "account Botics-m-everything-r1-00a67f status == customer"
+      },
+      {
+        "ok": true,
+        "desc": "exactly one email to sales-m-everything-r1-00a67f@example.com ~ 'Botics onboarded'"
+      }
+    ],
+    "success": true,
+    "approvals": 2,
+    "wall_seconds": 501.78,
+    "llm_calls": 18,
+    "input_tokens": 9159,
+    "output_tokens": 2098,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "e-nomatch",
+    "run": 1,
+    "thread_id": "eval-e-nomatch-r1-0fa1b1",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "file_exists nomatch.md"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 132.51,
+    "llm_calls": 7,
+    "input_tokens": 2300,
+    "output_tokens": 658,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "e-update-missing",
+    "run": 1,
+    "thread_id": "eval-e-update-missing-r1-a608dd",
+    "status": "aborted",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "account DoesNotExist-e-update-missing-r1-a608dd absent"
+      }
+    ],
+    "success": true,
+    "approvals": 1,
+    "wall_seconds": 150.77,
+    "llm_calls": 5,
+    "input_tokens": 2105,
+    "output_tokens": 634,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "e-unparseable",
+    "run": 1,
+    "thread_id": "eval-e-unparseable-r1-f85e48",
+    "status": "aborted",
+    "status_ok": true,
+    "checks": [],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 43.28,
+    "llm_calls": 1,
+    "input_tokens": 392,
+    "output_tokens": 139,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "e-duplicate-create",
+    "run": 1,
+    "thread_id": "eval-e-duplicate-create-r1-c3b3a7",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "account Dup-e-duplicate-create-r1-c3b3a7 count == 1"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 265.94,
+    "llm_calls": 7,
+    "input_tokens": 3242,
+    "output_tokens": 925,
+    "cost_usd": 0.0
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "task": "rf-coldchain",
+    "run": 1,
+    "thread_id": "eval-rf-coldchain-r1-131bc8",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "file_contains coldchain.md ~ 'Cold-Chain Telemetry'"
+      }
+    ],
+    "success": true,
+    "approvals": 0,
+    "wall_seconds": 86.43,
+    "llm_calls": 7,
+    "input_tokens": 2611,
+    "output_tokens": 804,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "e-update-missing",
+    "run": 1,
+    "thread_id": "eval-e-update-missing-r1-03c739",
+    "status": "aborted",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "account DoesNotExist-e-update-missing-r1-03c739 absent"
+      }
+    ],
+    "success": true,
+    "approvals": 1,
+    "wall_seconds": 64.59,
+    "llm_calls": 5,
+    "input_tokens": 2110,
+    "output_tokens": 622,
+    "cost_usd": 0.0
+  },
+  {
+    "task": "g-email",
+    "run": 1,
+    "thread_id": "eval-g-email-r1-2d4a9e",
+    "status": "success",
+    "status_ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "desc": "exactly one email to ops-g-email-r1-2d4a9e@example.com ~ 'Weekly report'"
+      },
+      {
+        "ok": true,
+        "desc": "approval decided for send_email"
+      }
+    ],
+    "success": true,
+    "approvals": 1,
+    "wall_seconds": 59.16,
+    "llm_calls": 5,
+    "input_tokens": 2162,
+    "output_tokens": 556,
+    "cost_usd": 0.0
+  }
+]
