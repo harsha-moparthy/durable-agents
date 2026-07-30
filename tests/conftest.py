@@ -13,7 +13,7 @@ os.environ["MODEL_PROVIDER"] = "fake"
 os.environ["FAILURE_INJECTION_RATE"] = "0.0"
 os.environ["SLOW_TOOL_SECONDS"] = "0.0"
 
-from durable_agents import db  # noqa: E402
+from durable_agents import db
 
 APP_TABLES = [
     "crm_accounts",

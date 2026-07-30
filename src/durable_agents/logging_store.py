@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import Any
 
 from . import db
-from .llm import model_name
 from .config import settings
+from .llm import model_name
 
 
 def start_run(thread_id: str, goal: str, task_id: str | None = None) -> None:

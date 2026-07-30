@@ -174,7 +174,7 @@ def execute_tool_call(thread_id: str, worker: str, tool_call: dict) -> str:
             result = str(tool_by_name(name).invoke(args))
         except GraphInterrupt:
             raise  # never swallow the interrupt signal
-        except Exception as exc:  # noqa: BLE001 — tool boundary
+        except Exception as exc:
             log_event(
                 thread_id, "tool_error", worker,
                 tool=name, attempt=attempt, error=str(exc),

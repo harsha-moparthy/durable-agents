@@ -110,7 +110,7 @@ class FakeAgentModel(BaseChatModel):
     def _llm_type(self) -> str:
         return "fake-agent-model"
 
-    def bind_tools(self, tools: Any, **kwargs: Any) -> Any:  # noqa: ANN401
+    def bind_tools(self, tools: Any, **kwargs: Any) -> Any:
         return self.bind(tools=tools, **kwargs)
 
     def _generate(

@@ -53,9 +53,8 @@ def test_checkpoint_resume_continues_where_it_stopped():
 
     graph = build_graph(runner.checkpointer())
     # Run only until the first worker result lands, then "crash".
-    steps_seen = 0
-    for _ in graph.stream({"goal": goal, "results": [], "steps": 0, "replans": 0}, config):
-        steps_seen += 1
+    stream = graph.stream({"goal": goal, "results": [], "steps": 0, "replans": 0}, config)
+    for steps_seen, _ in enumerate(stream, start=1):
         if steps_seen >= 2:  # supervisor + first worker
             break
 

@@ -18,7 +18,7 @@ import os
 import statistics
 import time
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 MAX_APPROVALS_PER_RUN = 8
@@ -89,11 +89,11 @@ def render_report(provider: str, model: str, runs_per_task: int, rows: list[dict
         "",
         f"- provider: **{provider}** (model: `{model}`)",
         f"- runs per task: **{runs_per_task}**",
-        f"- generated: {datetime.now(timezone.utc).isoformat(timespec='seconds')}",
-        f"- success rule: expected terminal state AND all programmatic checks pass",
+        f"- generated: {datetime.now(UTC).isoformat(timespec='seconds')}",
+        "- success rule: expected terminal state AND all programmatic checks pass",
         "",
-        "| task | success | statuses | approvals | mean llm calls | mean tokens (in/out) |"
-        " mean cost/run | mean wall s |",
+        ("| task | success | statuses | approvals | mean llm calls | mean tokens (in/out) |"
+         " mean cost/run | mean wall s |"),
         "|---|---|---|---|---|---|---|---|",
     ]
     total_success = total_runs = 0
@@ -106,7 +106,8 @@ def render_report(provider: str, model: str, runs_per_task: int, rows: list[dict
         total_cost += sum(r["cost_usd"] for r in task_rows)
         statuses = ",".join(sorted({r["status"] for r in task_rows}))
         approvals = sum(r["approvals"] for r in task_rows)
-        mean = lambda key: statistics.mean(r[key] for r in task_rows)  # noqa: E731
+        def mean(key: str, rows_=task_rows) -> float:
+            return statistics.mean(r[key] for r in rows_)
         lines.append(
             f"| {task_id} | {wins}/{n} | {statuses} | {approvals} | {mean('llm_calls'):.1f} "
             f"| {mean('input_tokens'):.0f}/{mean('output_tokens'):.0f} "
@@ -115,8 +116,8 @@ def render_report(provider: str, model: str, runs_per_task: int, rows: list[dict
     pct = 100 * total_success / max(total_runs, 1)
     lines += [
         "",
-        f"**Overall: {total_success}/{total_runs} runs succeeded ({pct:.1f}%). "
-        f"Total list-price cost: ${total_cost:.4f}.**",
+        (f"**Overall: {total_success}/{total_runs} runs succeeded ({pct:.1f}%). "
+         f"Total list-price cost: ${total_cost:.4f}.**"),
         "",
         "Failures (if any):",
     ]
@@ -162,7 +163,7 @@ def main() -> None:
             if args.sleep:
                 time.sleep(args.sleep)
 
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    stamp = datetime.now(UTC).strftime("%Y%m%d-%H%M%S")
     out_dir = Path(__file__).parent / "results" / f"{args.provider}-{stamp}"
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "report.json").write_text(json.dumps(rows, indent=2))
